@@ -1,0 +1,13 @@
+﻿This design satisfies the three classical requirements for a correct critical section solution: mutual exclusion, progress, and bounded waiting.​
+
+
+For mutual exclusion, the rubric_mutex semaphore ensures that only one TA process at a time can review and modify the rubric data in shared memory and on disk. The exam_pick_mutex semaphore ensures that only one TA at a time can load the next exam into shared memory, so exam loading happens sequentially and no two TAs overwrite the shared exam buffer concurrently. In addition, an array of semaphores ensures that at most one TA can mark a given exam question at any moment, so no two TAs can mark the same question simultaneously.​
+
+
+The design provides progress because all semaphores are initialized to 1 (an unlocked state), there are no circular dependencies between semaphores, and processes hold semaphores only while performing a small, finite action. A TA that finishes marking a question immediately performs sem_post on the corresponding question semaphore, which allows another waiting TA to proceed without unnecessary delay. Other TAs can always make progress on available questions or on the rubric whenever the required semaphore becomes available, and there is no global condition that can block all TAs indefinitely.​
+
+
+The design also enforces bounded waiting. The system has a finite set of resources (five questions per exam) and a finite number of competing TA processes, so in the worst case a TA may have to wait behind at most N − 1 other TAs to acquire a question semaphore or the rubric semaphore. Each critical section has a limited duration, since rubric review and question marking are bounded by fixed simulated delays, which ensures that no TA can be postponed indefinitely and that starvation does not occur.​
+
+
+With this semaphore structure the following semantics are guaranteed. All operations on the rubric (reading, possibly modifying, and then writing back to the rubric file) execute as an atomic sequence from the point of view of other TAs. Exams progress sequentially because only one TA at a time is allowed to load a new exam into shared memory.

@@ -1,0 +1,7 @@
+0011
+Student exam content here. This is a sample exam file.
+Exercise 1 response goes here.
+Exercise 2 response goes here.
+Exercise 3 response goes here.
+Exercise 4 response goes here.
+Exercise 5 response goes here.
